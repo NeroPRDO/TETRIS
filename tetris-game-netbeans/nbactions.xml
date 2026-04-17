@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+    <action>
+        <actionName>run</actionName>
+        <packagings>
+            <packaging>jar</packaging>
+        </packagings>
+        <goals>
+            <goal>process-classes</goal>
+            <goal>org.codehaus.mojo:exec-maven-plugin:3.1.0:exec</goal>
+        </goals>
+        <properties>
+            <exec.executable>${java.home}/bin/java</exec.executable>
+            <exec.vmArgs></exec.vmArgs>
+            <exec.appArgs></exec.appArgs>
+            <exec.args>${exec.vmArgs} -classpath %classpath io.github.neroprdo.tetrisgame.TetrisApplication ${exec.appArgs}</exec.args>
+            <exec.mainClass>io.github.neroprdo.tetrisgame.TetrisApplication</exec.mainClass>
+        </properties>
+    </action>
+    <action>
+        <actionName>debug</actionName>
+        <packagings>
+            <packaging>jar</packaging>
+        </packagings>
+        <goals>
+            <goal>process-classes</goal>
+            <goal>org.codehaus.mojo:exec-maven-plugin:3.1.0:exec</goal>
+        </goals>
+        <properties>
+            <exec.executable>${java.home}/bin/java</exec.executable>
+            <exec.vmArgs>${jpda.vmargs}</exec.vmArgs>
+            <exec.appArgs></exec.appArgs>
+            <exec.args>${exec.vmArgs} -classpath %classpath io.github.neroprdo.tetrisgame.TetrisApplication ${exec.appArgs}</exec.args>
+            <exec.mainClass>io.github.neroprdo.tetrisgame.TetrisApplication</exec.mainClass>
+            <jpda.listen>true</jpda.listen>
+        </properties>
+    </action>
+</actions>
